@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Steam Bazar Analitikası loqosu</title>
+  <path
+    fill="#3B82F6"
+    fill-rule="evenodd"
+    d="M128 8 A120 120 0 1 1 127.99 8 Z M128 18 A110 110 0 1 0 128.01 18 Z"
+  />
+  <circle cx="128" cy="128" r="110" fill="#0F1522" />
+  <path fill="#3B82F6" d="M72 72 C75 64 84 60 98 60 H108 C110 60 112 62 112 64 V72 H72 Z" />
+  <path fill="#3B82F6" d="M184 72 C181 64 172 60 158 60 H148 C146 60 144 62 144 64 V72 H184 Z" />
+  <path
+    fill="#F8FAFC"
+    fill-rule="evenodd"
+    d="M128 78 L164 78 C194 78 212 98 218 136 C222 162 212 186 194 186 C179 186 169 173 159 156 C153 146 144 144 128 144 C112 144 103 146 97 156 C87 173 77 186 62 186 C44 186 34 162 38 136 C44 98 62 78 92 78 Z
+       M79 92 H93 V106 H107 V120 H93 V134 H79 V120 H65 V106 H79 Z
+       M179 103 A10 10 0 1 0 179 102.9 Z
+       M159 123 A10 10 0 1 0 159 122.9 Z"
+  />
+  <polygon fill="#3B82F6" points="128,99 139,110 128,121 117,110" />
+</svg>

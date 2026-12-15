@@ -358,6 +358,100 @@ export function OverviewPage({
 
   return (
     <div className="space-y-5">
+      {/* Kaggle Dual-Dataset Provenance Section */}
+      <section
+        aria-label={lang === 'en' ? 'Kaggle Data Sources' : 'Kaggle Məlumat Mənbələri'}
+        className="grid grid-cols-1 gap-4 md:grid-cols-2"
+      >
+        <article className="surface-card relative flex min-h-[124px] items-stretch justify-between overflow-hidden transition hover:border-[#4C7BF4]/45">
+          <div className="flex min-w-0 flex-1 flex-col justify-between p-5">
+            <div>
+              <div className="flex items-center gap-2">
+                <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-[#4C7BF4]" fill="currentColor" aria-hidden="true">
+                  <path d="M5.5 3h3.1v9.4L14.8 6h3.9l-6.1 6.1L19 21h-3.9l-4.7-6.7-1.8 1.8V21H5.5V3z" />
+                </svg>
+                <span className="text-[15px] font-bold tracking-tight text-[var(--color-text-primary)]">kaggle</span>
+                <span className="text-xs text-[var(--color-text-secondary)]">·</span>
+                <span className="text-xs font-medium text-[var(--color-text-secondary)]">
+                  {lang === 'en' ? 'Datasets' : 'Dataset'}
+                </span>
+              </div>
+              <h2 className="mt-2 text-base font-bold tracking-tight text-[var(--color-text-primary)]">
+                {lang === 'en' ? 'Steam Games Market Catalog' : 'Steam Oyunları Bazar Kataloqu'}
+              </h2>
+              <p className="mt-0.5 text-xs leading-relaxed text-[var(--color-text-secondary)]">
+                {lang === 'en'
+                  ? 'Genres, tags, playtime scope, indie vs. studio split, and review sentiment.'
+                  : 'Janrlar, teqlər, oyun müddəti, İndi/Studiya bölgüsü və rəy göstəriciləri.'}
+              </p>
+            </div>
+            <div className="mt-3 flex items-center gap-2.5">
+              <span className="inline-flex items-center rounded-full bg-[var(--color-obsidian)] px-3 py-1 text-[11px] font-semibold text-white tabular-nums">
+                {bundle.macro.totalCatalogGames.toLocaleString()} {lang === 'en' ? 'games' : 'oyun'}
+              </span>
+              <span className="inline-flex items-center rounded-full border border-[var(--color-border)] bg-[#F8FAFC] px-3 py-1 text-[11px] font-medium text-[var(--color-text-primary)]">
+                {lang === 'en' ? '417 cohorts' : '417 kohort'}
+              </span>
+            </div>
+          </div>
+
+          <div className="hidden w-32 shrink-0 items-center justify-center border-l border-[var(--color-border)] bg-[#F4F7FC] sm:flex" aria-hidden="true">
+            <svg viewBox="0 0 100 100" className="h-20 w-20">
+              <circle cx="50" cy="50" r="34" fill="#DBEAFE" stroke="#111318" strokeWidth="1.5" />
+              <path d="M50 50 L50 16 A34 34 0 0 1 83 58 Z" fill="#4C7BF4" stroke="#111318" strokeWidth="1.5" />
+              <path d="M56 54 L86 62 A34 34 0 0 1 62 86 Z" fill="#FFFFFF" stroke="#111318" strokeWidth="1.5" />
+              <circle cx="50" cy="50" r="8" fill="#F4F7FC" stroke="#111318" strokeWidth="1.5" />
+            </svg>
+          </div>
+        </article>
+
+        <article className="surface-card relative flex min-h-[124px] items-stretch justify-between overflow-hidden transition hover:border-[#4C7BF4]/45">
+          <div className="flex min-w-0 flex-1 flex-col justify-between p-5">
+            <div>
+              <div className="flex items-center gap-2">
+                <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-[#4C7BF4]" fill="currentColor" aria-hidden="true">
+                  <path d="M5.5 3h3.1v9.4L14.8 6h3.9l-6.1 6.1L19 21h-3.9l-4.7-6.7-1.8 1.8V21H5.5V3z" />
+                </svg>
+                <span className="text-[15px] font-bold tracking-tight text-[var(--color-text-primary)]">kaggle</span>
+                <span className="text-xs text-[var(--color-text-secondary)]">·</span>
+                <span className="text-xs font-medium text-[var(--color-text-secondary)]">
+                  {lang === 'en' ? 'Time Series' : 'Zaman Sırası'}
+                </span>
+              </div>
+              <h2 className="mt-2 text-base font-bold tracking-tight text-[var(--color-text-primary)]">
+                {lang === 'en'
+                  ? 'Steam Monthly Price & Discount History'
+                  : 'Steam Aylıq Qiymət və Endirim Tarixçəsi'}
+              </h2>
+              <p className="mt-0.5 text-xs leading-relaxed text-[var(--color-text-secondary)]">
+                {lang === 'en'
+                  ? 'Historical base prices, seasonal discount depth, sale density, and revenue lift.'
+                  : 'Baza qiymətləri, mövsümi endirim dərinliyi, aylıq endirim sıxlığı və gəlir artımı.'}
+              </p>
+            </div>
+            <div className="mt-3 flex items-center gap-2.5">
+              <span className="inline-flex items-center rounded-full bg-[var(--color-obsidian)] px-3 py-1 text-[11px] font-semibold text-white tabular-nums">
+                {bundle.historyStats.totalRows.toLocaleString()}{' '}
+                {lang === 'en' ? 'records' : 'qeyd'}
+              </span>
+              <span className="inline-flex items-center rounded-full border border-[var(--color-border)] bg-[#F8FAFC] px-3 py-1 text-[11px] font-medium text-[var(--color-text-primary)] tabular-nums">
+                {bundle.historyStats.uniqueGames.toLocaleString()}{' '}
+                {lang === 'en' ? 'tracked titles' : 'izlənən oyun'}
+              </span>
+            </div>
+          </div>
+
+          <div className="hidden w-32 shrink-0 items-center justify-center border-l border-[var(--color-border)] bg-[#F4F7FC] sm:flex" aria-hidden="true">
+            <svg viewBox="0 0 100 100" className="h-20 w-20">
+              <rect x="18" y="54" width="14" height="28" rx="3" fill="#DBEAFE" stroke="#111318" strokeWidth="1.5" />
+              <rect x="40" y="38" width="14" height="44" rx="3" fill="#FFFFFF" stroke="#111318" strokeWidth="1.5" />
+              <rect x="62" y="20" width="14" height="62" rx="3" fill="#4C7BF4" stroke="#111318" strokeWidth="1.5" />
+              <path d="M22 44 L47 28 L72 14" fill="none" stroke="#111318" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+          </div>
+        </article>
+      </section>
+
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
         <div className="flex min-w-0 flex-col gap-5 xl:col-span-8">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">

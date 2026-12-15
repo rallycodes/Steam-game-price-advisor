@@ -573,7 +573,7 @@ export function App() {
           onClose={() => setFilterDrawerOpen(false)}
         />
 
-        <main className="mx-auto w-full max-w-[1440px] min-w-0 flex-1 overflow-x-clip px-5 pt-2 pb-24 sm:px-7 lg:overflow-y-auto">
+        <main className="w-full min-w-0 flex-1 overflow-x-clip px-5 pt-2 pb-24 sm:px-7 lg:overflow-y-auto">
           {activePage === 'overview' && (
             <OverviewPage
               bundle={bundle}

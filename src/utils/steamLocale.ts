@@ -143,6 +143,19 @@ const TIER_SHORT_EN_BY_AZ_LABEL: Record<string, string> = {
   Pulsuz: 'Free',
 };
 
+const TIER_AZ_DISPLAY: Record<PriceTierKey, string> = {
+  'Pulsuz ($0)': 'Pulsuz ($0)',
+  'Büdcə ($0.01–$9.99)': 'Ekonom ($0.01–$9.99)',
+  'İndi Standart ($10–$19.99)': 'Standart / İndi ($10–$19.99)',
+  'Orta / AA ($20–$39.99)': 'Orta / AA ($20–$39.99)',
+  'Premium / AAA ($40+)': 'Premium / AAA ($40+)',
+};
+
+const TIER_MATRIX_AZ_DISPLAY: Record<string, string> = {
+  'Büdcə ($1–$9)': 'Ekonom ($1–$9)',
+  'İndi ($10–$19)': 'Standart ($10–$19)',
+};
+
 export const tGenre = (g: string, lang: Lang = 'az'): string =>
   lang === 'en' ? g : (GENRE_MAP_AZ[g] ?? g);
 
@@ -150,7 +163,7 @@ export const tTag = (t: string, lang: Lang = 'az'): string =>
   lang === 'en' ? t.replaceAll('_', ' ') : (TAG_MAP_AZ[t] ?? t);
 
 export const tTier = (tier: PriceTierKey, lang: Lang = 'az'): string =>
-  lang === 'en' ? (TIER_EN_MAP[tier]?.full ?? tier) : tier;
+  lang === 'en' ? (TIER_EN_MAP[tier]?.full ?? tier) : (TIER_AZ_DISPLAY[tier] ?? tier);
 
 export const tTierShort = (tier: PriceTierKey, lang: Lang = 'az'): string => {
   if (lang === 'en') return TIER_EN_MAP[tier]?.short ?? tier;
@@ -162,7 +175,9 @@ export const tTierShort = (tier: PriceTierKey, lang: Lang = 'az'): string => {
 };
 
 export const tMatrixLabel = (azLabel: string, lang: Lang = 'az'): string =>
-  lang === 'en' ? (TIER_SHORT_EN_BY_AZ_LABEL[azLabel] ?? azLabel) : azLabel;
+  lang === 'en'
+    ? (TIER_SHORT_EN_BY_AZ_LABEL[azLabel] ?? azLabel)
+    : (TIER_MATRIX_AZ_DISPLAY[azLabel] ?? azLabel);
 
 export function getMonthShort(monthNum: number, lang: Lang = 'az'): string {
   const arr = lang === 'en' ? MONTH_SHORT_EN : MONTH_SHORT_AZ;

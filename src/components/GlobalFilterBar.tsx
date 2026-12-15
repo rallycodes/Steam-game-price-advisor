@@ -169,7 +169,7 @@ export function GlobalFilterBar({
           <div
             className="inline-flex items-center rounded-full border border-[var(--color-border)] bg-white p-0.5 text-xs"
             role="group"
-            aria-label={lang === 'en' ? 'Indie or studio filter' : 'İndi və ya Studiya filtri'}
+            aria-label={lang === 'en' ? 'Indie or studio filter' : 'Indie və ya Studio filtri'}
           >
             {(['all', 'indie', 'studio'] as const).map((mode) => (
               <button
@@ -189,10 +189,10 @@ export function GlobalFilterBar({
                   : mode === 'indie'
                     ? lang === 'en'
                       ? 'Indie Only'
-                      : 'Yalnız İndi'
+                      : 'Yalnız Indie'
                     : lang === 'en'
                       ? 'Studio / AA–AAA'
-                      : 'Studiya / AA–AAA'}
+                      : 'Studio / AA–AAA'}
               </button>
             ))}
           </div>

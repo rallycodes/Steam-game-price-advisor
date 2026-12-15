@@ -418,7 +418,7 @@ export function PublisherPriceTool({
                     </span>
                     {isIndieLocked && (
                       <span className="text-[11px] text-[var(--color-text-muted)]">
-                        {lang === 'en' ? 'Indie genre active' : 'İndi janrı aktivdir'}
+                        {lang === 'en' ? 'Indie genre active' : 'Indie janrı aktivdir'}
                       </span>
                     )}
                   </div>
@@ -432,7 +432,7 @@ export function PublisherPriceTool({
                           : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
                       }`}
                     >
-                      {lang === 'en' ? 'Indie Team' : 'İndi (Indie)'}
+                      {lang === 'en' ? 'Indie Team' : 'Indie'}
                     </button>
                     <button
                       type="button"
@@ -441,7 +441,7 @@ export function PublisherPriceTool({
                         isIndieLocked
                           ? lang === 'en'
                             ? 'Locked to Indie when Genre is Indie'
-                            : 'İndi janrı seçildikdə Studiya deaktiv olur'
+                            : 'Indie janrı seçildikdə Studio deaktiv olur'
                           : undefined
                       }
                       onClick={() => updateInput({ isIndie: false })}
@@ -451,7 +451,7 @@ export function PublisherPriceTool({
                           : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
                       }`}
                     >
-                      {lang === 'en' ? 'Studio / AA+' : 'Studiya'}
+                      {lang === 'en' ? 'Studio / AA+' : 'Studio / AA+'}
                     </button>
                   </div>
                 </div>
@@ -461,7 +461,7 @@ export function PublisherPriceTool({
               <div className="divide-y divide-[var(--color-border)] border-t border-[var(--color-border)] pt-1">
                 <div className="flex items-center justify-between py-2.5">
                   <span className="text-xs font-medium text-[var(--color-text-primary)]">
-                    {lang === 'en' ? 'Early Access launch' : 'Erkən Çıxış (Early Access)'}
+                    {lang === 'en' ? 'Early Access launch' : 'Early Access buraxılışı'}
                   </span>
                   <button
                     type="button"

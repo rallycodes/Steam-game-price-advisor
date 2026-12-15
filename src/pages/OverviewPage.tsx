@@ -382,7 +382,7 @@ export function OverviewPage({
               <p className="mt-0.5 text-xs leading-relaxed text-[var(--color-text-secondary)]">
                 {lang === 'en'
                   ? 'Genres, tags, playtime scope, indie vs. studio split, and review sentiment.'
-                  : 'Janrlar, teqlər, oyun müddəti, İndi/Studiya bölgüsü və rəy göstəriciləri.'}
+                  : 'Janrlar, teqlər, oyun müddəti, Indie/Studio bölgüsü və rəy göstəriciləri.'}
               </p>
             </div>
             <div className="mt-3 flex items-center gap-2.5">

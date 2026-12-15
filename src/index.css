@@ -62,8 +62,8 @@
     font-family: var(--font-sans);
     color: var(--color-text-primary);
     background-color: var(--color-obsidian);
-    overflow-x: hidden;
-    overscroll-behavior: none;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -74,8 +74,8 @@
     color: var(--color-text-primary);
     font-size: 16px;
     line-height: 1.5;
-    overflow-x: hidden;
-    overscroll-behavior: none;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
   }
 
   code,
@@ -105,7 +105,7 @@
   width: 100%;
   background-color: var(--color-obsidian);
   display: flex;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .app-canvas {
@@ -116,7 +116,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 @media (min-width: 1024px) {

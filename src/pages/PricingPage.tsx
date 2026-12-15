@@ -25,7 +25,6 @@ interface PricingPageProps {
 }
 
 const TIER_ORDER: PriceTierKey[] = [
-  'Pulsuz ($0)',
   'Büdcə ($0.01–$9.99)',
   'İndi Standart ($10–$19.99)',
   'Orta / AA ($20–$39.99)',

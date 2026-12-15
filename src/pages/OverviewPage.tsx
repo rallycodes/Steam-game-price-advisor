@@ -65,7 +65,6 @@ const TIER_KEYS_ORDERED: PriceTierKey[] = [
   'Büdcə ($0.01–$9.99)',
   'İndi Standart ($10–$19.99)',
   'Orta / AA ($20–$39.99)',
-  'Pulsuz ($0)',
   'Premium / AAA ($40+)',
 ];
 
@@ -174,19 +173,23 @@ export function OverviewPage({
 
   const tierBreakdown = useMemo(() => {
     if (!isFiltered) {
-      return TIER_KEYS_ORDERED.map((key) => {
-        const found = bundle.priceTiers.find((t) => t.tier === key)!;
-        return {
-          ...found,
-          displayTier: tTier(key, lang),
-          ...TIER_COLORS[key],
-        };
-      });
+      const paidTiers = TIER_KEYS_ORDERED.map((key) => bundle.priceTiers.find((t) => t.tier === key)!);
+      const totalPaid = Math.max(
+        paidTiers.reduce((acc, t) => acc + t.count, 0),
+        1
+      );
+      return paidTiers.map((found) => ({
+        ...found,
+        pct: (found.count / totalPaid) * 100,
+        displayTier: tTier(found.tier, lang),
+        ...TIER_COLORS[found.tier],
+      }));
     }
 
-    const total = Math.max(filteredGames.length, 1);
+    const paidFiltered = filteredGames.filter((g) => g.price_tier !== 'Pulsuz ($0)');
+    const total = Math.max(paidFiltered.length, 1);
     return TIER_KEYS_ORDERED.map((key) => {
-      const sub = filteredGames.filter((g) => g.price_tier === key);
+      const sub = paidFiltered.filter((g) => g.price_tier === key);
       const rev = sub.filter((g) => g.total_reviews >= 10);
       return {
         tier: key,

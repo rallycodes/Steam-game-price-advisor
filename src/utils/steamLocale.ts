@@ -40,16 +40,16 @@ const TIER_SHORT_EN_BY_AZ_LABEL: Record<string, string> = {
 
 const TIER_AZ_DISPLAY: Record<PriceTierKey, string> = {
   'Pulsuz ($0)': 'Pulsuz ($0)',
-  'Büdcə ($0.01–$9.99)': 'Budget ($0.01–$9.99)',
-  'İndi Standart ($10–$19.99)': 'Indie Standard ($10–$19.99)',
-  'Orta / AA ($20–$39.99)': 'Mid-Tier / AA ($20–$39.99)',
+  'Büdcə ($0.01–$9.99)': 'Aşağı büdcəli ($0.01–$9.99)',
+  'İndi Standart ($10–$19.99)': 'Indie Standart ($10–$19.99)',
+  'Orta / AA ($20–$39.99)': 'Orta səviyyə / AA ($20–$39.99)',
   'Premium / AAA ($40+)': 'Premium / AAA ($40+)',
 };
 
 const TIER_MATRIX_AZ_DISPLAY: Record<string, string> = {
-  'Büdcə ($1–$9)': 'Budget ($1–$9)',
-  'İndi ($10–$19)': 'Indie ($10–$19)',
-  'Orta ($20–$39)': 'Mid ($20–$39)',
+  'Büdcə ($1–$9)': 'Aşağı büdcəli ($1–$9)',
+  'İndi ($10–$19)': 'Indie Standart ($10–$19)',
+  'Orta ($20–$39)': 'Orta səviyyə / AA ($20–$39)',
 };
 
 export const tGenre = (g: string, _lang: Lang = 'az'): string => g;

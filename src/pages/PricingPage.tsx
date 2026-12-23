@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { DollarSign, Layers, Percent, RotateCcw } from 'lucide-react';
+import { DollarSign, Layers, RotateCcw } from 'lucide-react';
 import {
   Bar,
   BarChart,
@@ -47,8 +47,6 @@ export function PricingPage({
         medPrice: bundle.fullStats.medianPaidPrice,
         p25: bundle.fullStats.p25PaidPrice,
         p75: bundle.fullStats.p75PaidPrice,
-        discShare: bundle.historyStats.discountedSharePct,
-        avgDisc: bundle.historyStats.avgDiscountPct,
       };
     }
 
@@ -58,8 +56,6 @@ export function PricingPage({
       medPrice: median(paid),
       p25: percentile(paid, 0.25),
       p75: percentile(paid, 0.75),
-      discShare: bundle.historyStats.discountedSharePct,
-      avgDisc: bundle.historyStats.avgDiscountPct,
     };
   }, [bundle, filteredGames, isFiltered]);
 
@@ -113,7 +109,7 @@ export function PricingPage({
 
   return (
     <div className="space-y-5">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <KpiCard
           title={lang === 'en' ? 'Average Paid Price' : 'Orta Ödənişli Qiymət'}
           value={`$${stats.meanPrice.toFixed(2)}`}
@@ -134,22 +130,6 @@ export function PricingPage({
               : 'Ödənişli oyunların 25-ci – 75-ci faiz diapazonu'
           }
           icon={Layers}
-        />
-        <KpiCard
-          title={lang === 'en' ? 'Average Discount Depth' : 'Orta Endirim Dərinliyi'}
-          value={`-${stats.avgDisc.toFixed(1)}%`}
-          pillBadge={
-            lang === 'en'
-              ? `${stats.discShare.toFixed(0)}% of months on sale`
-              : `Ayların ${stats.discShare.toFixed(0)}%-də endirimdə`
-          }
-          pillTone="dark"
-          subtitle={
-            lang === 'en'
-              ? 'Average price drop during sales (13,119 monthly records)'
-              : 'Endirim vaxtı orta qiymət düşüşü (651 oyun · 13,119 ay)'
-          }
-          icon={Percent}
         />
       </div>
 

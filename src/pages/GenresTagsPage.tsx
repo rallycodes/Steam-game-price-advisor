@@ -300,7 +300,7 @@ export function GenresTagsPage({
                     {g.release_year || '—'}
                   </td>
                   <td className="px-3 py-2.5 text-right font-bold text-[var(--color-text-primary)] tabular-nums">
-                    {formatPriceUsd(g.price, lang)}
+                    {formatPriceUsd(g.initial_price > 0 ? g.initial_price : g.price, lang)}
                   </td>
                   <td className="px-3 py-2.5 text-right font-semibold text-[var(--color-positive)] tabular-nums">
                     {g.total_reviews > 0 ? `${g.positive_rate_pct}%` : '—'}

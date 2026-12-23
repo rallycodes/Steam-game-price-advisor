@@ -989,7 +989,12 @@ export function OverviewPage({
                       {lang === 'en' ? 'Store price' : 'Baza qiyməti'}
                     </p>
                     <p className="text-base font-bold text-white">
-                      {formatPriceUsd(activeSpotlight.game.price, lang)}
+                      {formatPriceUsd(
+                        activeSpotlight.game.initial_price > 0
+                          ? activeSpotlight.game.initial_price
+                          : activeSpotlight.game.price,
+                        lang
+                      )}
                     </p>
                   </div>
                   <div className="text-right">

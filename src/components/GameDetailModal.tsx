@@ -126,7 +126,7 @@ export function GameDetailModal({ game, historyByApp, lang, onClose }: GameDetai
             </p>
             <p className="mt-1 text-lg font-bold text-[var(--color-text-primary)] tabular-nums">
               {formatPriceUsd(
-                game.discount_pct > 0 && game.initial_price > game.price
+                game.initial_price > 0 && game.initial_price >= game.price
                   ? game.initial_price
                   : game.price,
                 lang

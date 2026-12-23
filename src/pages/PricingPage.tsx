@@ -140,14 +140,14 @@ export function PricingPage({
           value={`-${stats.avgDisc.toFixed(1)}%`}
           pillBadge={
             lang === 'en'
-              ? `${stats.discShare.toFixed(0)}% on sale`
-              : `${stats.discShare.toFixed(0)}% aylıq endirim`
+              ? `${stats.discShare.toFixed(0)}% of months on sale`
+              : `Ayların ${stats.discShare.toFixed(0)}%-də endirimdə`
           }
           pillTone="dark"
           subtitle={
             lang === 'en'
-              ? 'Across 13,119 monthly price-history records'
-              : '13,119 aylıq qiymət tarixçəsi müşahidəsinə əsasən'
+              ? 'Average price drop during sales (13,119 monthly records)'
+              : 'Endirim vaxtı orta qiymət düşüşü (651 oyun · 13,119 ay)'
           }
           icon={Percent}
         />
